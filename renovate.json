@@ -1,39 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "schedule": ["before 6am on monday"],
+  "extends": [
+    "config:recommended"
+  ],
+  "baseBranchPatterns": [
+    "preview"
+  ],
   "timezone": "UTC",
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 2,
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["before 6am on monday"]
-  },
+  "schedule": [
+    "before 7am on monday"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "dependencyDashboard": true,
   "packageRules": [
     {
-      "matchManagers": ["composer"],
-      "matchDepTypes": ["require-dev"],
-      "groupName": "PHP dev dependencies",
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "matchManagers": ["composer"],
-      "matchUpdateTypes": ["major"],
-      "groupName": null,
-      "labels": ["breaking-change-review"]
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions",
-      "pinDigests": true
-    },
-    {
-      "matchManagers": ["dockerfile"],
-      "groupName": "Docker base images"
+      "description": "Dependabot owns these ecosystems (one update bot per ecosystem)",
+      "matchManagers": [
+        "composer",
+        "dockerfile",
+        "github-actions",
+        "npm"
+      ],
+      "enabled": false
     }
-  ],
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": ["security"]
-  }
+  ]
 }
